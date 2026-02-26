@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannatech | Micas, Cases y Accesorios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .tail-container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cart-slide {
+            animation: slideIn 0.4s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .toast {
+            animation: toastPop 0.3s ease, toastFade 3s 1s forwards;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="tail-container px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">H</div>
+                <div>
+                    <span class="font-semibold text-2xl tracking-tight">Hannatech</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#" onclick="scrollToSection('productos')" class="hover:text-emerald-600 transition">Productos</a>
+                <a href="#" onclick="scrollToSection('ofertas')" class="hover:text-emerald-600 transition">Ofertas</a>
+                <a href="#" class="hover:text-emerald-600 transition">Envíos</a>
+                <a href="#" class="hover:text-emerald-600 transition">Nosotros</a>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <!-- Carrito -->
+                <button onclick="toggleCart()" 
+                        class="flex items-center gap-x-2 hover:bg-zinc-100 px-4 py-2 rounded-3xl transition relative">
+                    <i class="fa-solid fa-shopping-cart text-2xl"></i>
+                    <span id="cart-count" 
+                          class="absolute -top-1 -right-1 bg-emerald-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+                
+                <!-- WhatsApp en navbar -->
+                <a href="https://wa.me/51999999999?text=Hola%20Hannatech%2C%20quisiera%20más%20información%20%F0%9F%93%B1" 
+                   target="_blank"
+                   class="hidden md:flex items-center gap-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-3xl text-sm font-semibold transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Chatear</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center text-white">
+        <div class="tail-container px-6">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-bold leading-none tracking-tighter mb-4">
+                    PROTEGE TU<br>DISPOSITIVO<br><span class="text-emerald-400">CON ESTILO</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-zinc-200 mb-8">
+                    Micas templadas • Cases premium • Accesorios originales<br>
+                    Envíos a todo el Perú en 24-48 horas
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('productos')" 
+                            class="bg-white text-zinc-900 hover:bg-emerald-100 font-semibold px-10 py-4 rounded-3xl text-lg transition flex items-center gap-x-3">
+                        <i class="fa-solid fa-store"></i>
+                        Ver productos
+                    </button>
+                    <a href="https://wa.me/51999999999?text=Hola%21%20Quiero%20comprar%20en%20Hannatech%20%F0%9F%9B%92" 
+                       target="_blank"
+                       class="border-2 border-white hover:bg-white hover:text-zinc-900 font-semibold px-8 py-4 rounded-3xl text-lg transition flex items-center gap-x-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Calidad premium</span>
+                    </div>
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Envío gratis desde S/80</span>
+                    </div>
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>12 meses garantía</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORÍAS -->
+    <section class="py-12 bg-white">
+        <div class="tail-container px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button onclick="filterCategory('all')" 
+                        class="category-btn active flex flex-col items-center justify-center py-8 bg-zinc-100 hover:bg-emerald-50 rounded-3xl transition border-2 border-transparent hover:border-emerald-200">
+                    <i class="fa-solid fa-mobile-screen-button text-4xl mb-3 text-emerald-600"></i>
+                    <span class="font-semibold">Todos</span>
+                </button>
+                <button onclick="filterCategory('micas')" 
+                        class="category-btn flex flex-col items-center justify-center py-8 bg-zinc-100 hover:bg-emerald-50 rounded-3xl transition border-2 border-transparent hover:border-emerald-200">
+                    <i class="fa-solid fa-shield-halved text-4xl mb-3 text-emerald-600"></i>
+                    <span class="font-semibold">Micas</span>
+                </button>
+                <button onclick="filterCategory('fundas')" 
+                        class="category-btn flex flex-col items-center justify-center py-8 bg-zinc-100 hover:bg-emerald-50 rounded-3xl transition border-2 border-transparent hover:border-emerald-200">
+                    <i class="fa-solid fa-layer-group text-4xl mb-3 text-emerald-600"></i>
+                    <span class="font-semibold">Cases</span>
+                </button>
+                <button onclick="filterCategory('accesorios')" 
+                        class="category-btn flex flex-col items-center justify-center py-8 bg-zinc-100 hover:bg-emerald-50 rounded-3xl transition border-2 border-transparent hover:border-emerald-200">
+                    <i class="fa-solid fa-headphones text-4xl mb-3 text-emerald-600"></i>
+                    <span class="font-semibold">Accesorios</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="py-16 bg-zinc-50">
+        <div class="tail-container px-6">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-emerald-600 font-medium text-sm tracking-widest">CATÁLOGO 2025</span>
+                    <h2 class="text-4xl font-semibold">Nuestros productos</h2>
+                </div>
+                <div class="hidden md:flex items-center gap-x-3 text-sm">
+                    <input id="search-input" 
+                           onkeyup="if(event.key === 'Enter') searchProducts()"
+                           placeholder="Buscar micas, cases..." 
+                           class="border border-zinc-300 focus:border-emerald-500 outline-none px-6 py-3 rounded-3xl w-72 text-sm">
+                    <button onclick="searchProducts()" 
+                            class="bg-emerald-600 text-white px-6 py-3 rounded-3xl">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Se llena con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTAS -->
+    <section id="ofertas" class="py-20 bg-gradient-to-r from-emerald-700 to-teal-700 text-white">
+        <div class="tail-container px-6">
+            <div class="text-center mb-12">
+                <span class="bg-white/20 text-white text-xs font-medium px-4 py-1.5 rounded-3xl">🔥 OFERTAS DEL MES</span>
+                <h2 class="text-4xl font-bold mt-3">Hasta 40% OFF</h2>
+            </div>
+            <div id="ofertas-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Se llena con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-end bg-black/60">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="cart-slide bg-white w-full max-w-md h-full overflow-auto shadow-2xl">
+            
+            <div class="sticky top-0 bg-white border-b px-6 py-5 flex items-center justify-between z-10">
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-shopping-cart text-2xl"></i>
+                    <h3 class="text-2xl font-semibold">Tu carrito</h3>
+                </div>
+                <button onclick="toggleCart()" class="text-3xl text-zinc-400 hover:text-zinc-600">×</button>
+            </div>
+            
+            <div id="cart-items" class="px-6 py-4 flex flex-col gap-y-6">
+                <!-- Se llena con JS -->
+            </div>
+            
+            <div class="sticky bottom-0 bg-white border-t px-6 py-8">
+                <div class="flex justify-between text-lg mb-6">
+                    <span class="font-medium">Total</span>
+                    <span id="cart-total" class="font-bold text-3xl">S/ 0.00</span>
+                </div>
+                
+                <button onclick="checkout()" 
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-5 rounded-3xl font-semibold text-lg flex items-center justify-center gap-x-3">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    CONFIRMAR PEDIDO POR WHATSAPP
+                </button>
+                
+                <button onclick="clearCart()" 
+                        class="w-full text-red-500 hover:text-red-600 text-sm mt-4 flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-trash"></i>
+                    Vaciar carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/51999999999?text=Hola%20Hannatech%2C%20vi%20su%20página%20y%20quiero%20hacer%20un%20pedido%20%F0%9F%93%B1" 
+       target="_blank"
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </a>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-zinc-800 text-white px-6 py-3 rounded-3xl flex items-center gap-x-3 shadow-2xl">
+        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+        <span id="toast-text" class="font-medium"></span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-900 text-zinc-400 py-16">
+        <div class="tail-container px-6 grid md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-x-3 text-white mb-6">
+                    <div class="w-9 h-9 bg-emerald-600 rounded-2xl flex items-center justify-center text-2xl">H</div>
+                    <span class="font-semibold text-2xl">Hannatech</span>
+                </div>
+                <p class="text-sm leading-relaxed">
+                    Tienda especializada en protección móvil.<br>
+                    Lima • Envíos nacionales.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-white mb-4">Enlaces rápidos</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Inicio</a></li>
+                    <li><a href="#" onclick="scrollToSection('productos')" class="hover:text-white">Catálogo</a></li>
+                    <li><a href="#" class="hover:text-white">Ofertas especiales</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-white mb-4">Atención al cliente</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="https://wa.me/51999999999" target="_blank" class="hover:text-white">WhatsApp: 999 999 999</a></li>
+                    <li class="text-emerald-400">Lima, Perú</li>
+                    <li>Horario: 9:00 - 20:00</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-white mb-4">Síguenos</h4>
+                <div class="flex gap-x-4 text-2xl">
+                    <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+                    <i class="fa-brands fa-tiktok hover:text-white cursor-pointer"></i>
+                    <i class="fa-brands fa-facebook hover:text-white cursor-pointer"></i>
+                </div>
+                <p class="text-xs mt-8">© 2025 Hannatech. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATOS DE PRODUCTOS ====================
+        const products = [
+            {
+                id: 1,
+                name: "Mica Templada iPhone 16 Pro",
+                category: "micas",
+                price: 34.90,
+                img: "https://i.imgur.com/h2105Eo.jpeg",
+                desc: "9H anti-rayones • Cobertura completa"
+            },
+            {
+                id: 2,
+                name: "Mica Hidrogel Samsung S24 Ultra",
+                category: "micas",
+                price: 39.90,
+                img: "https://i.imgur.com/mHzb8qo.jpeg",
+                desc: "Auto-reparación • Antigolpes"
+            },
+            {
+                id: 3,
+                name: "Mica Xiaomi Redmi Note 13",
+                category: "micas",
+                price: 24.90,
+                img: "https://i.imgur.com/Mz7SBBF.png",
+                desc: "Full Glue • Borde a borde"
+            },
+            {
+                id: 4,
+                name: "Case Silicona iPhone 15 Pro Max",
+                category: "fundas",
+                price: 44.90,
+                img: "https://i.imgur.com/9X0KcuO.png",
+                desc: "Suave al tacto • Original color"
+            },
+            {
+                id: 5,
+                name: "Funda Antigolpes Galaxy S23",
+                category: "fundas",
+                price: 59.90,
+                img: "https://i.imgur.com/9zacHoo.png",
+                desc: "Militar 360° • Soporte integrado"
+            },
+            {
+                id: 6,
+                name: "Case Transparente iPhone 14",
+                category: "fundas",
+                price: 29.90,
+                img: "https://i.imgur.com/zxqkuwq.png",
+                desc: "Anti-amarilleo • TPU premium"
+            },
+            {
+                id: 7,
+                name: "Cargador 65W Tipo-C PD",
+                category: "accesorios",
+                price: 49.90,
+                img: "https://i.imgur.com/GeO3aDG.png",
+                desc: "Carga rápida • Cable incluido"
+            },
+            {
+                id: 8,
+                name: "Audífonos Bluetooth ANC",
+                category: "accesorios",
+                price: 89.90,
+                img: "https://i.imgur.com/Mg0AJgO.png",
+                desc: "Cancelación de ruido • 40h batería"
+            },
+            {
+                id: 9,
+                name: "Pop Socket + Anillo",
+                category: "accesorios",
+                price: 19.90,
+                img: "https://i.imgur.com/rXYxq7w.png",
+                desc: "Diseño 3D • Soporte magnético"
+            },
+            {
+                id: 10,
+                name: "Mica Privacidad iPhone 15",
+                category: "micas",
+                price: 44.90,
+                img: "https://i.imgur.com/uYDfTvJ.png",
+                desc: "Anti-espía • Solo tú ves la pantalla"
+            }
+        ]
+
+        let cart = []
+
+        function renderProducts(filteredProducts) {
+            const grid = document.getElementById('products-grid')
+            grid.innerHTML = ''
+            
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div')
+                card.className = `product-card bg-white rounded-3xl overflow-hidden border border-zinc-100`
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.img}" alt="${product.name}" 
+                             class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-white text-emerald-600 text-xs font-bold px-3 py-1 rounded-3xl shadow">
+                            S/ ${product.price.toFixed(2)}
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg leading-tight mb-1">${product.name}</h3>
+                        <p class="text-zinc-500 text-sm mb-4">${product.desc}</p>
+                        <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()" 
+                                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-2xl font-medium transition flex items-center justify-center gap-x-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            Agregar al carrito
+                        </button>
+                    </div>
+                `
+                grid.appendChild(card)
+            })
+        }
+
+        function filterCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-emerald-600', 'bg-emerald-50')
+            })
+            
+            const buttons = document.querySelectorAll('.category-btn')
+            buttons.forEach(btn => {
+                if ((category === 'all' && btn.textContent.includes('Todos')) ||
+                    (category === 'micas' && btn.textContent.includes('Micas')) ||
+                    (category === 'fundas' && btn.textContent.includes('Cases')) ||
+                    (category === 'accesorios' && btn.textContent.includes('Accesorios'))) {
+                    btn.classList.add('active', 'border-emerald-600', 'bg-emerald-50')
+                }
+            })
+            
+            if (category === 'all') {
+                renderProducts(products)
+            } else {
+                const filtered = products.filter(p => p.category === category)
+                renderProducts(filtered)
+            }
+        }
+
+        function searchProducts() {
+            const term = document.getElementById('search-input').value.toLowerCase().trim()
+            if (!term) {
+                renderProducts(products)
+                return
+            }
+            
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(term) || 
+                p.desc.toLowerCase().includes(term)
+            )
+            renderProducts(filtered)
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id)
+            if (!product) return
+            
+            const existing = cart.find(item => item.id === id)
+            
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                })
+            }
+            
+            updateCartCount()
+            showToast(`${product.name} agregado al carrito`)
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count')
+            const totalItems = cart.reduce((acc, item) => acc + (item.quantity || 1), 0)
+            countEl.textContent = totalItems
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items')
+            container.innerHTML = ''
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="py-20 text-center">
+                        <i class="fa-solid fa-cart-shopping text-6xl text-zinc-200 mb-4"></i>
+                        <p class="text-zinc-400">Tu carrito está vacío</p>
+                    </div>
+                `
+                document.getElementById('cart-total').textContent = 'S/ 0.00'
+                return
+            }
+            
+            let total = 0
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * (item.quantity || 1)
+                total += itemTotal
+                
+                const div = document.createElement('div')
+                div.className = "flex gap-4 bg-zinc-50 p-4 rounded-2xl"
+                div.innerHTML = `
+                    <img src="${item.img}" class="w-20 h-20 object-cover rounded-2xl">
+                    <div class="flex-1">
+                        <h4 class="font-medium leading-tight">${item.name}</h4>
+                        <p class="text-emerald-600 font-semibold mt-1">S/ ${item.price.toFixed(2)}</p>
+                        
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center border border-zinc-200 rounded-3xl">
+                                <button onclick="changeQuantity(${index}, -1)" 
+                                        class="w-8 h-8 flex items-center justify-center text-xl leading-none">-</button>
+                                <span class="px-4 font-semibold">${item.quantity || 1}</span>
+                                <button onclick="changeQuantity(${index}, 1)" 
+                                        class="w-8 h-8 flex items-center justify-center text-xl leading-none">+</button>
+                            </div>
+                            
+                            <button onclick="removeFromCart(${index})" 
+                                    class="text-red-500 hover:text-red-600">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-right font-semibold">
+                        S/ ${itemTotal.toFixed(2)}
+                    </div>
+                `
+                container.appendChild(div)
+            })
+            
+            document.getElementById('cart-total').textContent = `S/ ${total.toFixed(2)}`
+        }
+
+        function changeQuantity(index, change) {
+            if (!cart[index]) return
+            cart[index].quantity = (cart[index].quantity || 1) + change
+            
+            if (cart[index].quantity < 1) cart[index].quantity = 1
+            renderCart()
+            updateCartCount()
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            renderCart()
+            updateCartCount()
+        }
+
+        function clearCart() {
+            if (confirm('¿Vaciar todo el carrito?')) {
+                cart = []
+                renderCart()
+                updateCartCount()
+                toggleCart()
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal')
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden')
+                renderCart()
+            } else {
+                modal.classList.add('hidden')
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return
+            
+            let message = "¡Hola Hannatech! Quiero confirmar este pedido:\n\n"
+            
+            cart.forEach(item => {
+                message += `• ${item.quantity || 1} × ${item.name} → S/ ${(item.price * (item.quantity || 1)).toFixed(2)}\n`
+            })
+            
+            const total = cart.reduce((acc, item) => acc + item.price * (item.quantity || 1), 0)
+            message += `\nTOTAL: S/ ${total.toFixed(2)}\n\n`
+            message += "Por favor envíenme los datos para el pago y envío. Gracias!"
+            
+            const encodedMessage = encodeURIComponent(message)
+            const whatsappUrl = `https://wa.me/51924614182?text=${encodedMessage}`
+            
+            window.open(whatsappUrl, '_blank')
+            
+            setTimeout(() => {
+                cart = []
+                updateCartCount()
+                toggleCart()
+                showToast('¡Pedido enviado por WhatsApp!')
+            }, 1500)
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast')
+            const toastText = document.getElementById('toast-text')
+            toastText.textContent = text
+            toast.classList.remove('hidden')
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity')
+                setTimeout(() => {
+                    toast.classList.add('hidden')
+                    toast.classList.remove('opacity-0')
+                }, 300)
+            }, 2800)
+        }
+
+        function scrollToSection(section) {
+            if (section === 'productos') {
+                document.getElementById('productos').scrollIntoView({ behavior: 'smooth' })
+            } else if (section === 'ofertas') {
+                document.getElementById('ofertas').scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+
+        function renderOfertas() {
+            const grid = document.getElementById('ofertas-grid')
+            const ofertaProducts = products.slice(0, 3)
+            
+            ofertaProducts.forEach(product => {
+                const discountPrice = (product.price * 0.75).toFixed(2)
+                
+                const div = document.createElement('div')
+                div.className = "bg-white rounded-3xl overflow-hidden border border-emerald-100"
+                div.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.img}" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-4 py-1 rounded-3xl">25% OFF</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold">${product.name}</h3>
+                        <div class="flex items-baseline gap-x-2 mt-3">
+                            <span class="line-through text-zinc-400 text-sm">S/ ${product.price.toFixed(2)}</span>
+                            <span class="text-3xl font-bold text-emerald-600">S/ ${discountPrice}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id}); showToast('¡Agregado en oferta!')" 
+                                class="mt-6 w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-4 rounded-3xl font-semibold">
+                            Agregar oferta
+                        </button>
+                    </div>
+                `
+                grid.appendChild(div)
+            })
+        }
+
+        window.onload = function() {
+            renderProducts(products)
+            renderOfertas()
+            updateCartCount()
+            
+            const modal = document.getElementById('cart-modal')
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    toggleCart()
+                }
+            })
+            
+            setTimeout(() => {
+                showToast('¡Bienvenido a Hannatech!')
+            }, 1800)
+            
+            const waButton = document.querySelector('a.fixed')
+            setInterval(() => {
+                waButton.style.transform = 'scale(1.08)'
+                setTimeout(() => {
+                    waButton.style.transform = 'scale(1)'
+                }, 180)
+            }, 3200)
+        }
+    </script>
+</body>
+</html>
